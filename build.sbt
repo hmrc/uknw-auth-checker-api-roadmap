@@ -12,6 +12,9 @@ lazy val microservice = Project(appName, file("."))
   .settings(
     majorVersion := 0,
     libraryDependencies ++= AppDependencies.compile ++ AppDependencies.test,
+    excludeDependencies ++= Seq(
+      ExclusionRule("com.rabbitmq", "amqp-client"),
+    ),
   )
   .settings(scalacOptions ++= Seq("-language:postfixOps"))
   .settings(
